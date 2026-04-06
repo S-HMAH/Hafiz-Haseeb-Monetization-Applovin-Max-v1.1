@@ -1,0 +1,180 @@
+HasAbz Monetization - Documentation
+
+Version: 1.1
+Unity Version: 2022.3+
+Ad Network: AppLovin MAX (Mediation)
+
+Overview
+
+HasAbz Monetization is a clean, powerful, and anime-styled AppLovin MAX wrapper for Unity. It simplifies ad integration by supporting multiple ad formats, mediation, smart ad handling, remote control, and user consent management.
+
+Features
+App Open Ads (single flow with smart handling)
+Interstitial Ads
+Rewarded Ads (with reward callback)
+MREC (Medium Rectangle) Ads
+Banner Ads (Small & Adaptive)
+AppLovin MAX Mediation (multi-network support)
+Built-in consent management (GDPR/CCPA ready)
+Firebase Remote Config support (control ads live)
+Firebase Analytics integration
+Privacy policy enforcement
+Easy-to-use helper components
+Custom inspector with organized sections
+Test mode toggle for safe development
+1. Quick Setup
+Import Required Packages
+AppLovin MAX Unity Plugin (latest)
+Firebase SDK (Analytics + Remote Config) (optional but recommended)
+Setup AppLovin MAX
+Create an account on AppLovin dashboard
+Create your app (Android and iOS)
+Copy your SDK Key
+Add to Unity
+Open: AppLovin → Integration Manager
+Paste your SDK Key
+SDK initialization is handled automatically
+Add to Scene
+Drag the AdManager prefab into your first scene
+OR
+Add these scripts manually:
+AdManager
+MaxAdsController
+FirebaseInit
+
+The system uses DontDestroyOnLoad automatically.
+
+Set Ad Unit IDs
+Select the AdManager GameObject
+Enter your AppLovin MAX Ad Unit IDs:
+Interstitial
+Rewarded
+App Open
+Banner / MREC
+Enable Test Mode during development
+2. Remote Config Setup (Firebase)
+
+Remote Config allows you to control ad behavior without updating the app.
+
+Steps
+Create a Firebase project
+Add your Unity app (Android and iOS)
+Download and place:
+google-services.json
+GoogleService-Info.plist
+inside the Assets folder
+Import Firebase Analytics and Remote Config
+Enable "Use Remote Config" in AdManager
+Required Parameters (Boolean)
+
+Global Controls:
+
+adsEnabled
+enableAppOpenAds
+enableInterstitialAds
+enableRewardedAds
+enableMrecAds
+enableBannerAds
+
+MREC Positions:
+
+mrecTopCenter
+mrecTopLeft
+mrecTopRight
+mrecBottomCenter
+mrecBottomLeft
+mrecBottomRight
+mrecCenter
+
+Banner Positions:
+
+bannerTopCenter
+bannerTopLeft
+bannerTopRight
+bannerBottomCenter
+bannerBottomLeft
+bannerBottomRight
+
+Set default values (usually true) and publish changes.
+
+3. Showing Ads
+App Open Ads
+
+AdManager.Instance.ShowAppOpenAd();
+
+Automatically shown when app resumes
+Preloaded and managed internally
+Interstitial Ads
+
+AdManager.Instance.ShowInterstitialAd();
+
+You can also use the Button_Interstitial component.
+
+Rewarded Ads
+
+AdManager.Instance.ShowRewardedAd((reward) =>
+{
+// Give reward here
+Debug.Log("Reward granted");
+});
+
+Or use Button_Rewarded component.
+
+MREC Ads
+
+AdManager.Instance.ShowMREC_TopCenter();
+AdManager.Instance.HideMREC_TopCenter();
+
+Banner Ads
+
+Use the ShowBanner component:
+
+Attach to any GameObject
+Select banner type and position
+Automatically shows on enable and hides on disable
+4. Helper Components
+AdManager — Main controller
+MaxAdsController — Handles AppLovin MAX ads
+Button_Interstitial — Shows interstitial on click
+Button_Rewarded — Shows rewarded ad with callback
+ShowBanner — Manages banner placement
+ShowInterstitial — Auto interstitial trigger
+FirebaseInit — Initializes Firebase services
+5. Best Practices
+Always enable Test Mode during testing
+Use ShowBanner for stable banner placement
+Enable Remote Config for live control
+Show ads at natural pauses in gameplay
+Avoid showing too many ads in short time
+Hide banners when switching scenes if needed
+6. Common Public Methods
+ShowAppOpenAd()
+ShowInterstitialAd()
+ShowRewardedAd(Action onRewarded)
+ShowMREC_TopCenter() / HideMREC_TopCenter()
+ShowBanner_Top() / ShowBanner_Bottom()
+HideAllBanners()
+InitializeAllAds()
+7. Troubleshooting
+
+Ads not showing:
+
+Enable Test Mode
+Check Ad Unit IDs
+Ensure SDK is initialized
+
+Low ad fill:
+
+Add more networks in AppLovin MAX mediation
+
+Remote Config not working:
+
+Ensure parameter names match exactly
+Test on real device
+
+Banners overlapping:
+
+Hide previous banners before showing new ones
+Summary
+
+HasAbz Monetization provides a complete and easy-to-use ad solution for Unity using AppLovin MAX. It helps developers quickly integrate ads, control them remotely, and maximize revenue with minimal setup.
